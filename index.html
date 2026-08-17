@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Online Exhibition</title>
+
+<style>
+
+/* =========================
+   BASIC
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Arial", "Tahoma", sans-serif;
+    background: #111;
+    color: white;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+
+/* =========================
+   PAGE SYSTEM
+========================= */
+
+.page {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    animation: fadeIn 0.8s ease;
+}
+
+.page.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================
+   PAGE 1 : COVER
+========================= */
+
+#page1 {
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            rgba(0,0,0,0.45),
+            rgba(0,0,0,0.75)
+        ),
+        url("https://i.pinimg.com/1200x/bb/37/81/bb3781824d6be8b24b305e23b9d3bd16.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+}
+
+.cover {
+
+    max-width: 900px;
+    padding: 40px;
+
+}
+
+.small-title {
+
+    letter-spacing: 6px;
+    font-size: 13px;
+    opacity: 0.7;
+    margin-bottom: 25px;
+
+}
+
+.cover h1 {
+
+    font-size: clamp(50px, 9vw, 110px);
+    font-weight: 300;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+
+}
+
+.cover h2 {
+
+    font-size: 22px;
+    font-weight: 300;
+    opacity: 0.8;
+    margin-bottom: 50px;
+
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+.main-button {
+
+    padding: 15px 35px;
+
+    border: 1px solid rgba(255,255,255,0.7);
+
+    background: white;
+    color: #111;
+
+    border-radius: 50px;
+
+    font-size: 14px;
+
+    transition: 0.3s;
+
+}
+
+.main-button:hover {
+
+    background: transparent;
+    color: white;
+
+    transform: translateY(-3px);
+
+}
+
+
+/* =========================
+   GENERAL PAGE
+========================= */
+
+.standard-page {
+
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #403a34,
+            #171513 60%,
+            #080808
+        );
+
+}
+
+.content {
+
+    width: min(1000px, 90%);
+
+    padding: 70px 20px;
+
+    text-align: center;
+
+}
+
+.page-number {
+
+    font-size: 12px;
+
+    letter-spacing: 4px;
+
+    opacity: 0.5;
+
+    margin-bottom: 20px;
+
+}
+
+.content h1 {
+
+    font-size: clamp(35px, 6vw, 65px);
+
+    font-weight: 300;
+
+    margin-bottom: 30px;
+
+}
+
+.content p {
+
+    max-width: 750px;
+
+    margin: auto;
+
+    line-height: 2;
+
+    color: rgba(255,255,255,0.7);
+
+}
+
+
+/* =========================
+   NEXT BUTTON
+========================= */
+
+.next-button {
+
+    margin-top: 50px;
+
+    padding: 13px 30px;
+
+    border-radius: 50px;
+
+    border: 1px solid rgba(255,255,255,0.4);
+
+    background: transparent;
+
+    color: white;
+
+    transition: 0.3s;
+
+}
+
+.next-button:hover {
+
+    background: white;
+
+    color: #111;
+
+}
+
+
+/* =========================
+   PAGE 4 : GALLERY
+========================= */
+
+.gallery-page {
+
+    display: none;
+
+    min-height: 100vh;
+
+    background: #121212;
+
+    padding: 70px 5%;
+
+}
+
+.gallery-page.active {
+
+    display: block;
+
+}
+
+.gallery-header {
+
+    text-align: center;
+
+    margin-bottom: 60px;
+
+}
+
+.gallery-header h1 {
+
+    font-size: 55px;
+
+    font-weight: 300;
+
+}
+
+.gallery-header p {
+
+    opacity: 0.5;
+
+    margin-top: 10px;
+
+}
+
+
+/* =========================
+   GALLERY GRID
+========================= */
+
+.gallery {
+
+    max-width: 1200px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(250px, 1fr));
+
+    gap: 25px;
+
+}
+
+
+/* =========================
+   ARTWORK CARD
+========================= */
+
+.art-card {
+
+    background: #1d1d1d;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    transition: 0.4s;
+
+}
+
+.art-card:hover {
+
+    transform: translateY(-8px);
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,0.5);
+
+}
+
+
+/* IMAGE */
+
+.art-image {
+
+    width: 100%;
+
+    height: 320px;
+
+    object-fit: cover;
+
+    display: block;
+
+}
+
+
+/* CARD TEXT */
+
+.art-info {
+
+    padding: 20px;
+
+}
+
+.art-info h3 {
+
+    font-size: 20px;
+
+    font-weight: 400;
+
+    margin-bottom: 8px;
+
+}
+
+.art-info p {
+
+    font-size: 13px;
+
+    opacity: 0.5;
+
+}
+
+
+/* CARD BUTTON */
+
+.view-button {
+
+    margin-top: 15px;
+
+    padding: 9px 18px;
+
+    border-radius: 30px;
+
+    border: 1px solid #555;
+
+    background: transparent;
+
+    color: white;
+
+}
+
+.view-button:hover {
+
+    background: white;
+
+    color: #111;
+
+}
+
+
+/* =========================
+   PAGE 5 : ARTWORK
+========================= */
+
+.art-detail {
+
+    display: none;
+
+    min-height: 100vh;
+
+    background: #eee;
+
+    color: #111;
+
+}
+
+.art-detail.active {
+
+    display: flex;
+
+}
+
+.art-detail-image {
+
+    width: 55%;
+
+    min-height: 100vh;
+
+    background: #ddd;
+
+}
+
+.art-detail-image img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+}
+
+.art-detail-content {
+
+    width: 45%;
+
+    padding: 80px 60px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+}
+
+.art-number {
+
+    font-size: 12px;
+
+    letter-spacing: 4px;
+
+    opacity: 0.5;
+
+    margin-bottom: 20px;
+
+}
+
+.art-detail-content h1 {
+
+    font-size: 55px;
+
+    font-weight: 300;
+
+    margin-bottom: 10px;
+
+}
+
+.artist {
+
+    color: #777;
+
+    margin-bottom: 40px;
+
+}
+
+.description {
+
+    line-height: 2;
+
+    color: #555;
+
+}
+
+
+/* DETAIL BUTTONS */
+
+.detail-buttons {
+
+    display: flex;
+
+    gap: 15px;
+
+    margin-top: 50px;
+
+}
+
+.detail-button {
+
+    padding: 12px 25px;
+
+    border-radius: 30px;
+
+    border: 1px solid #333;
+
+    background: transparent;
+
+    color: #111;
+
+}
+
+.detail-button:hover {
+
+    background: #111;
+
+    color: white;
+
+}
+
+
+/* =========================
+   PAGE 6
+========================= */
+
+.credits {
+
+    min-height: 100vh;
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            rgba(0,0,0,0.7),
+            rgba(0,0,0,0.9)
+        ),
+        url("https://images.unsplash.com/photo-1561214115-f2f134cc4912?auto=format&fit=crop&w=2000&q=80");
+
+    background-size: cover;
+
+}
+
+.credits.active {
+
+    display: flex;
+
+}
+
+.credits h1 {
+
+    font-size: 65px;
+
+    font-weight: 300;
+
+    margin-bottom: 30px;
+
+}
+
+.credits p {
+
+    line-height: 2;
+
+    opacity: 0.7;
+
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.navigation {
+
+    position: fixed;
+
+    bottom: 25px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 100;
+
+    display: flex;
+
+    gap: 10px;
+
+}
+
+.nav-button {
+
+    border: 1px solid rgba(255,255,255,0.3);
+
+    background: rgba(0,0,0,0.5);
+
+    backdrop-filter: blur(10px);
+
+    color: white;
+
+    padding: 10px 18px;
+
+    border-radius: 30px;
+
+}
+
+.nav-button:hover {
+
+    background: white;
+
+    color: #111;
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width: 700px) {
+
+    .cover h1 {
+        font-size: 50px;
+    }
+
+    .gallery-page {
+        padding: 50px 20px;
+    }
+
+    .gallery-header h1 {
+        font-size: 40px;
+    }
+
+    .art-detail {
+        flex-direction: column;
+    }
+
+    .art-detail-image {
+        width: 100%;
+        height: 50vh;
+        min-height: 0;
+    }
+
+    .art-detail-content {
+        width: 100%;
+        padding: 40px 25px 100px;
+    }
+
+    .art-detail-content h1 {
+        font-size: 40px;
+    }
+
+}
+
+
+/* =========================
+   HIDE NAV ON COVER
+========================= */
+
+#page1.active ~ .navigation {
+
+    display: none;
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     PAGE 1 : COVER
+===================================================== -->
+
+<section id="page1" class="page active">
+
+    <div class="cover">
+
+        <div class="small-title">
+            ONLINE EXHIBITION
+        </div>
+
+        <h1>
+            ART<br>
+            SPACE
+        </h1>
+
+        <h2>
+            นิทรรศการออนไลน์
+        </h2>
+
+        <button
+            class="main-button"
+            onclick="goToPage('page2')">
+
+            START EXHIBITION →
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PAGE 2 : WELCOME
+===================================================== -->
+
+<section id="page2" class="page standard-page">
+
+    <div class="content">
+
+        <div class="page-number">
+            01 — WELCOME
+        </div>
+
+        <h1>
+            ยินดีต้อนรับ
+        </h1>
+
+        <p>
+
+            ยินดีต้อนรับสู่นิทรรศการออนไลน์
+            พื้นที่แห่งนี้จัดทำขึ้นเพื่อรวบรวม
+            ผลงาน เรื่องราว และแนวคิดต่าง ๆ
+            ให้อยู่ในรูปแบบที่สามารถเข้าชมได้
+            ผ่านเว็บไซต์
+
+        </p>
+
+        <button
+            class="next-button"
+            onclick="goToPage('page3')">
+
+            NEXT →
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PAGE 3 : ABOUT
+===================================================== -->
+
+<section id="page3" class="page standard-page">
+
+    <div class="content">
+
+        <div class="page-number">
+            02 — ABOUT THE EXHIBITION
+        </div>
+
+        <h1>
+            เกี่ยวกับนิทรรศการ
+        </h1>
+
+        <p>
+
+            นิทรรศการแห่งนี้นำเสนอเรื่องราว
+            และผลงานผ่านพื้นที่ดิจิทัล
+            ผู้ชมสามารถเลือกชมผลงานแต่ละชิ้น
+            และอ่านรายละเอียดเพิ่มเติมได้
+
+            <br><br>
+
+            <b>
+                คุณสามารถเปลี่ยนข้อความส่วนนี้
+                ให้เป็นข้อมูลจริงของนิทรรศการได้
+            </b>
+
+        </p>
+
+        <button
+            class="next-button"
+            onclick="goToPage('galleryPage')">
+
+            EXPLORE EXHIBITION →
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PAGE 4 : GALLERY
+===================================================== -->
+
+<section id="galleryPage" class="gallery-page">
+
+    <div class="gallery-header">
+
+        <div class="page-number">
+            03 — EXHIBITION
+        </div>
+
+        <h1>
+            นิทรรศการ
+        </h1>
+
+        <p>
+            คลิกที่ผลงานเพื่อดูรายละเอียด
+        </p>
+
+    </div>
+
+
+    <div class="gallery">
+
+
+        <!-- ARTWORK 1 -->
+
+        <div class="art-card">
+
+            <img
+                class="art-image"
+                src="https://i.pinimg.com/1200x/05/d7/59/05d7596fe033a41194fc3ba488e75f68.jpg"
+            >
+
+            <div class="art-info">
+
+                <h3>
+                    ผลงานที่ 01
+                </h3>
+
+                <p>
+                    Artist Name
+                </p>
+
+                <button
+                    class="view-button"
+                    onclick="showArtwork(1)">
+
+                    VIEW →
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ARTWORK 2 -->
+
+        <div class="art-card">
+
+            <img
+                class="art-image"
+                src="https://images.unsplash.com/photo-1547891654-e66ed7ebb968?auto=format&fit=crop&w=800&q=80"
+            >
+
+            <div class="art-info">
+
+                <h3>
+                    ผลงานที่ 02
+                </h3>
+
+                <p>
+                    Artist Name
+                </p>
+
+                <button
+                    class="view-button"
+                    onclick="showArtwork(2)">
+
+                    VIEW →
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ARTWORK 3 -->
+
+        <div class="art-card">
+
+            <img
+                class="art-image"
+                src="https://images.unsplash.com/photo-1577083552431-6e5fd01988a5?auto=format&fit=crop&w=800&q=80"
+            >
+
+            <div class="art-info">
+
+                <h3>
+                    ผลงานที่ 03
+                </h3>
+
+                <p>
+                    Artist Name
+                </p>
+
+                <button
+                    class="view-button"
+                    onclick="showArtwork(3)">
+
+                    VIEW →
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ARTWORK 4 -->
+
+        <div class="art-card">
+
+            <img
+                class="art-image"
+                src="https://images.unsplash.com/photo-1578301978018-3005759f48f7?auto=format&fit=crop&w=800&q=80"
+            >
+
+            <div class="art-info">
+
+                <h3>
+                    ผลงานที่ 04
+                </h3>
+
+                <p>
+                    Artist Name
+                </p>
+
+                <button
+                    class="view-button"
+                    onclick="showArtwork(4)">
+
+                    VIEW →
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <div style="text-align:center;margin-top:60px;">
+
+        <button
+            class="next-button"
+            onclick="goToPage('creditsPage')">
+
+            END EXHIBITION →
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PAGE 5 : ARTWORK DETAIL
+===================================================== -->
+
+<section id="artDetail" class="art-detail">
+
+    <div class="art-detail-image">
+
+        <img id="detailImage" src="">
+
+    </div>
+
+
+    <div class="art-detail-content">
+
+        <div class="art-number">
+            ARTWORK <span id="detailNumber">01</span>
+        </div>
+
+        <h1 id="detailTitle">
+            ผลงานที่ 01
+        </h1>
+
+        <div class="artist" id="detailArtist">
+            Artist Name
+        </div>
+
+        <div class="description" id="detailDescription">
+
+            รายละเอียดของผลงานจะแสดงตรงนี้
+
+        </div>
+
+
+        <div class="detail-buttons">
+
+            <button
+                class="detail-button"
+                onclick="goToPage('galleryPage')">
+
+                ← BACK
+
+            </button>
+
+            <button
+                class="detail-button"
+                onclick="nextArtwork()">
+
+                NEXT →
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PAGE 6 : CREDITS
+===================================================== -->
+
+<section id="creditsPage" class="credits">
+
+    <div>
+
+        <div class="page-number">
+            04 — CREDITS
+        </div>
+
+        <h1>
+            THANK YOU
+        </h1>
+
+        <p>
+
+            ขอบคุณที่เข้าชมนิทรรศการ
+
+            <br><br>
+
+            จัดทำโดย<br>
+
+            <b>
+                ชื่อของคุณ
+            </b>
+
+            <br><br>
+
+            สาขา / คณะ / มหาวิทยาลัย
+
+            <br>
+
+            2026
+
+        </p>
+
+        <br>
+
+        <button
+            class="main-button"
+            onclick="goToPage('page1')">
+
+            BACK TO HOME
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     NAVIGATION
+===================================================== -->
+
+<div class="navigation">
+
+    <button
+        class="nav-button"
+        onclick="goBack()">
+
+        ← BACK
+
+    </button>
+
+    <button
+        class="nav-button"
+        onclick="goHome()">
+
+        HOME
+
+    </button>
+
+</div>
+
+
+
+<script>
+
+/* =====================================================
+   PAGE CONTROL
+===================================================== */
+
+function goToPage(pageId) {
+
+    document
+        .querySelectorAll(".page, .gallery-page, .art-detail, .credits")
+        .forEach(page => {
+
+            page.classList.remove("active");
+
+        });
+
+
+    const page = document.getElementById(pageId);
+
+    if (page) {
+
+        page.classList.add("active");
+
+    }
+
+
+    window.scrollTo({
+
+        top: 0,
+        behavior: "smooth"
+
+    });
+
+}
+
+
+/* =====================================================
+   HOME
+===================================================== */
+
+function goHome() {
+
+    goToPage("page1");
+
+}
+
+
+/* =====================================================
+   BACK
+===================================================== */
+
+function goBack() {
+
+    const current =
+        document.querySelector(
+            ".page.active, .gallery-page.active, .art-detail.active, .credits.active"
+        );
+
+
+    if (!current) {
+
+        goHome();
+        return;
+
+    }
+
+
+    if (current.id === "page2") {
+
+        goHome();
+
+    }
+
+    else if (current.id === "page3") {
+
+        goToPage("page2");
+
+    }
+
+    else if (current.id === "galleryPage") {
+
+        goToPage("page3");
+
+    }
+
+    else if (current.id === "artDetail") {
+
+        goToPage("galleryPage");
+
+    }
+
+    else if (current.id === "creditsPage") {
+
+        goToPage("galleryPage");
+
+    }
+
+}
+
+
+/* =====================================================
+   ARTWORK DATA
+===================================================== */
+
+const artworks = {
+
+    1: {
+
+        title: "ผลงานที่ 01",
+
+        artist: "Artist Name",
+
+        image:
+        "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1200&q=90",
+
+        description:
+        "นี่คือพื้นที่สำหรับใส่รายละเอียดของผลงาน สามารถเขียนแนวคิด ที่มา ความหมายของผลงาน หรือข้อมูลอื่น ๆ ที่ต้องการนำเสนอแก่ผู้เข้าชมได้"
+
+    },
+
+
+    2: {
+
+        title: "ผลงานที่ 02",
+
+        artist: "Artist Name",
+
+        image:
+        "https://images.unsplash.com/photo-1547891654-e66ed7ebb968?auto=format&fit=crop&w=1200&q=90",
+
+        description:
+        "รายละเอียดของผลงานที่ 02 สามารถแก้ไขเป็นข้อมูลจริงของนิทรรศการได้"
+
+    },
+
+
+    3: {
+
+        title: "ผลงานที่ 03",
+
+        artist: "Artist Name",
+
+        image:
+        "https://images.unsplash.com/photo-1577083552431-6e5fd01988a5?auto=format&fit=crop&w=1200&q=90",
+
+        description:
+        "รายละเอียดของผลงานที่ 03 สามารถเพิ่มแนวคิด วิธีการสร้างสรรค์ และความหมายของผลงานได้"
+
+    },
+
+
+    4: {
+
+        title: "ผลงานที่ 04",
+
+        artist: "Artist Name",
+
+        image:
+        "https://images.unsplash.com/photo-1578301978018-3005759f48f7?auto=format&fit=crop&w=1200&q=90",
+
+        description:
+        "รายละเอียดของผลงานที่ 04 สามารถใส่ข้อมูลของผู้จัดทำและรายละเอียดเพิ่มเติมได้"
+
+    }
+
+};
+
+
+/* =====================================================
+   SHOW ARTWORK
+===================================================== */
+
+let currentArtwork = 1;
+
+
+function showArtwork(number) {
+
+    currentArtwork = number;
+
+
+    const artwork =
+        artworks[number];
+
+
+    document.getElementById(
+        "detailTitle"
+    ).textContent =
+        artwork.title;
+
+
+    document.getElementById(
+        "detailArtist"
+    ).textContent =
+        artwork.artist;
+
+
+    document.getElementById(
+        "detailDescription"
+    ).textContent =
+        artwork.description;
+
+
+    document.getElementById(
+        "detailNumber"
+    ).textContent =
+        String(number).padStart(2, "0");
+
+
+    document.getElementById(
+        "detailImage"
+    ).src =
+        artwork.image;
+
+
+    goToPage("artDetail");
+
+}
+
+
+/* =====================================================
+   NEXT ARTWORK
+===================================================== */
+
+function nextArtwork() {
+
+    currentArtwork++;
+
+
+    if (currentArtwork > 4) {
+
+        currentArtwork = 1;
+
+    }
+
+
+    showArtwork(currentArtwork);
+
+}
+
+</script>
+
+
+</body>
+</html>
